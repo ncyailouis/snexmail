@@ -12,8 +12,8 @@
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "lint": "eslint . --max-warnings=0",
     "db:generate": "drizzle-kit generate",
-    "db:migrate:local": "wrangler d1 migrations apply mail-db --local --config ../../apps/email-worker/wrangler.toml",
-    "db:migrate:remote": "wrangler d1 migrations apply mail-db --remote --config ../../apps/email-worker/wrangler.toml",
+    "db:migrate:local": "wrangler d1 migrations apply snexmaildb --local --config ../../apps/email-worker/wrangler.toml",
+    "db:migrate:remote": "wrangler d1 migrations apply snexmaildb --remote --config ../../apps/email-worker/wrangler.toml",
     "test": "vitest run --passWithNoTests"
   },
   "dependencies": {

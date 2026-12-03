@@ -9,6 +9,8 @@
   "scripts": {
     "build": "pnpm --filter web build",
     "build:worker": "pnpm --filter email-worker build",
+    "deploy:worker": "pnpm --filter email-worker run deploy",
+    "tail:worker": "pnpm --filter email-worker exec wrangler tail email-worker --format pretty",
     "dev": "pnpm --filter web dev",
     "typecheck": "pnpm -r --sequential typecheck",
     "lint": "pnpm -r --sequential lint",

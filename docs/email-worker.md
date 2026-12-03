@@ -14,7 +14,7 @@ wrangler login
 ## 2. Create D1
 
 ```bash
-wrangler d1 create mail-db
+wrangler d1 create snexmaildb
 ```
 
 Copy the printed `database_id` into **both**:
@@ -22,12 +22,12 @@ Copy the printed `database_id` into **both**:
 - `apps/email-worker/wrangler.toml` → `database_id`
 - Vercel env → `CLOUDFLARE_D1_DATABASE_ID`
 
-The database name must stay `mail-db` to match the migration scripts.
+The database name must stay `snexmaildb` to match the migration scripts.
 
 ## 3. Create R2
 
 ```bash
-wrangler r2 bucket create mail-storage
+wrangler r2 bucket create snmailr2
 ```
 
 Keep the bucket private. Do not add a public `r2.dev` domain.
@@ -42,13 +42,13 @@ pnpm db:migrate:local      # local D1 used by `wrangler dev`
 pnpm db:migrate:remote     # deployed D1
 ```
 
-`db:migrate:remote` runs `wrangler d1 migrations apply mail-db --remote` against
+`db:migrate:remote` runs `wrangler d1 migrations apply snexmaildb --remote` against
 `apps/email-worker/wrangler.toml`, so the `database_id` must be correct first.
 
 Verify:
 
 ```bash
-wrangler d1 execute mail-db --remote --command "select name from sqlite_master where type='table' order by name;"
+wrangler d1 execute snexmaildb --remote --command "select name from sqlite_master where type='table' order by name;"
 ```
 
 You should see all 25 tables, including `user`, `session`, `account` and
@@ -61,13 +61,13 @@ You should see all 25 tables, including `user`, `session`, `account` and
 ```toml
 [[d1_databases]]
 binding = "DB"
-database_name = "mail-db"
+database_name = "snexmaildb"
 database_id = "<replace>"
 migrations_dir = "../../packages/database/migrations"
 
 [[r2_buckets]]
 binding = "MAIL_STORAGE"
-bucket_name = "mail-storage"
+bucket_name = "snmailr2"
 
 [vars]
 ENVIRONMENT = "production"
@@ -82,7 +82,7 @@ the sending provider. Outbound mail is sent by the web app.
 pnpm --filter email-worker typecheck
 pnpm test
 pnpm --filter email-worker build     # wrangler deploy --dry-run
-pnpm --filter email-worker deploy
+pnpm deploy:worker
 ```
 
 Then add the catch-all Email Routing rule (`docs/cloudflare-dns.md`, step 3).
@@ -137,7 +137,7 @@ pipeline with the mocks in `apps/email-worker/test/`.
 - [ ] `database_id` replaced in `wrangler.toml`
 - [ ] All migrations applied remotely
 - [ ] R2 bucket exists and is private
-- [ ] `pnpm --filter email-worker deploy` succeeds
+- [ ] `pnpm deploy:worker` succeeds
 - [ ] Catch-all route points at `email-worker`
 - [ ] A test message to a known address appears in the inbox
 - [ ] A message to an unknown address is rejected (visible in Worker logs)

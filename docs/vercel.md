@@ -29,7 +29,7 @@ Add every key from the root `.env.example` in
 | `ENVIRONMENT` | `production` |
 | `MAIL_DOMAIN` | The domain Cloudflare receives mail for |
 | `CLOUDFLARE_ACCOUNT_ID` | Account that owns D1/R2 |
-| `CLOUDFLARE_D1_DATABASE_ID` | From `wrangler d1 create mail-db` |
+| `CLOUDFLARE_D1_DATABASE_ID` | From `wrangler d1 create snexmaildb` |
 | `CLOUDFLARE_D1_API_TOKEN` | Token with **D1 Read** and **D1 Write** |
 | `R2_ACCESS_KEY_ID` | R2 API token access key |
 | `R2_SECRET_ACCESS_KEY` | R2 API token secret |

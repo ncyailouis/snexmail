@@ -68,41 +68,55 @@ mail frequently breaks strict alignment.
 
 ## 5. R2 bucket and CORS
 
-Create the bucket once (details in `docs/email-worker.md`):
-
-```bash
-wrangler r2 bucket create mail-storage
-```
-
-Keep it **private**. The app streams objects through authenticated routes.
+The deployed bucket is **`snmailr2`**. Keep it **private**; the app streams
+objects through authenticated routes.
 
 Outbound attachment uploads go directly from the browser to R2 using a signed
-PUT URL, so the bucket needs a CORS policy. Dashboard → **R2 → mail-storage →
-Settings → CORS Policy → Edit**:
+PUT URL, so the bucket needs a CORS policy. The policy lives in the repository
+at `apps/email-worker/r2-cors.json`:
 
 ```json
-[
-  {
-    "AllowedOrigins": [
-      "https://mail.example.com",
-      "http://localhost:3000"
-    ],
-    "AllowedMethods": ["PUT", "GET", "HEAD"],
-    "AllowedHeaders": ["content-type"],
-    "ExposeHeaders": ["etag"],
-    "MaxAgeSeconds": 3600
-  }
-]
+{
+  "rules": [
+    {
+      "allowed": {
+        "origins": [
+          "https://w3bma1l.snextech.org",
+          "http://localhost:3000"
+        ],
+        "methods": ["GET", "PUT", "HEAD"],
+        "headers": ["content-type"]
+      },
+      "exposeHeaders": ["etag"],
+      "maxAgeSeconds": 3600
+    }
+  ]
+}
 ```
 
-Without this rule the composer shows an upload error and no message is sent.
+Apply it with Wrangler from the repository root:
+
+```bash
+pnpm --filter email-worker exec wrangler r2 bucket cors set snmailr2 \
+  --file r2-cors.json --force
+```
+
+Verify:
+
+```bash
+pnpm --filter email-worker exec wrangler r2 bucket cors list snmailr2
+```
+
+If the frontend moves to another hostname, update `origins` in `r2-cors.json`
+and re-apply. Without this rule the composer shows an upload error and no
+message is sent.
 
 ## 6. R2 API token
 
 Dashboard → **R2 → Manage R2 API Tokens → Create API Token**:
 
 - Permissions: **Object Read & Write**
-- Scope: the `mail-storage` bucket only
+- Scope: the `snmailr2` bucket only
 - TTL: no expiry (rotate manually)
 
 Copy the **Access Key ID** and **Secret Access Key** into
@@ -116,6 +130,6 @@ global key and not the D1 API token.
 - [ ] Maileroo DKIM CNAME (`maileroo._domainkey`) published and verified
 - [ ] Cloudflare Email Routing DKIM record still present
 - [ ] DMARC record present
-- [ ] `mail.example.com` resolves to Vercel (DNS-only)
+- [ ] `w3bma1l.snextech.org` resolves to Vercel (DNS-only)
 - [ ] Catch-all route sends to `email-worker`
 - [ ] R2 bucket is private and has the CORS policy above

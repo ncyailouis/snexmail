@@ -25,7 +25,7 @@
 4. `D1 query failed: no such table: user` means the schema was never applied to
    that database. Run `pnpm db:migrate:remote` (the scripts now point at
    `apps/email-worker/wrangler.toml`), then confirm:
-   `wrangler d1 execute mail-db --remote --config apps/email-worker/wrangler.toml --command "select name from sqlite_master where type='table';"`.
+   `wrangler d1 execute snexmaildb --remote --config apps/email-worker/wrangler.toml --command "select name from sqlite_master where type='table';"`.
 
 ### Login redirects back to /login
 
