@@ -7,13 +7,13 @@ compatibility_flags = ["nodejs_compat"]
 # apply --local`) and remote applies run against the same schema history.
 [[d1_databases]]
 binding = "DB"
-database_name = "mail-db"
+database_name = "snexmaildb"
 database_id = "ba9e56e2-0633-4453-bfc5-40322d1c1daf"
 migrations_dir = "../../packages/database/migrations"
 
 [[r2_buckets]]
 binding = "MAIL_STORAGE"
-bucket_name = "mail-storage"
+bucket_name = "snmailr2"
 
 [vars]
 # `production` or `development`; used only for log prefixes.
