@@ -32,8 +32,12 @@ Official docs: <https://maileroo.com/docs/api-reference/emails/send-email>
 
 ## 2. Create the API key
 
-**Settings → API Keys → Create API Key**, scoped to sending. Copy the key to
-`MAILEROO_API_KEY` in Vercel and `apps/web/.env.local`.
+In Maileroo: **Domains → select the verified domain → Overview → Sending Keys →
+New Key**. Copy the key to `MAILEROO_API_KEY` in Vercel and the root `.env`.
+
+Maileroo authenticates sending keys with the `X-API-Key` header. A `401` with
+“You have used an invalid API key” means the key is revoked, belongs to another
+account, or was copied incorrectly — create a new sending key.
 
 The from address (`MAILEROO_FROM_EMAIL`) must be on the verified domain.
 
@@ -66,7 +70,7 @@ header.
 
 ```bash
 curl -s https://smtp.maileroo.com/api/v2/emails \
-  -H "Authorization: Bearer $MAILEROO_API_KEY" \
+  -H "X-API-Key: $MAILEROO_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
     "from": {"address": "noreply@example.com", "display_name": "SNexMail"},

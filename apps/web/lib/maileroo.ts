@@ -147,7 +147,10 @@ export async function sendMailerooEmail(message: MailerooMessage): Promise<Maile
     response = await fetch(ENDPOINT, {
       method: "POST",
       headers: {
-        authorization: `Bearer ${env.maileroo.apiKey}`,
+        // Maileroo sending keys are presented in X-API-Key. The API also
+        // documents bearer auth, but its 401 response explicitly asks for this
+        // header, and using it avoids ambiguity when a key is domain-scoped.
+        "x-api-key": env.maileroo.apiKey,
         "content-type": "application/json",
       },
       body: JSON.stringify(payload),
