@@ -135,7 +135,8 @@ export const bulkActionSchema = z.object({
 });
 
 export const recipientSchema = z.object({
-  name: z.string().trim().max(200).optional(),
+  // `null` is what the composer and parsed drafts produce for a bare address.
+  name: z.string().trim().max(200).nullable().optional(),
   email: emailSchema,
 });
 

@@ -127,6 +127,16 @@ describe("sendMessageSchema", () => {
     expect(parsed.to[0]).toEqual({ name: "Jane", email: "jane@example.com" });
   });
 
+  it("accepts a bare recipient with a null display name", () => {
+    const parsed = sendMessageSchema.parse({
+      mailboxId: MAILBOX_ID,
+      to: [{ name: null, email: "recipient@example.com" }],
+      subject: "Hello",
+      text: "Body",
+    });
+    expect(parsed.to[0]?.name).toBeNull();
+  });
+
   it("requires at least one recipient", () => {
     expect(sendMessageSchema.safeParse({ mailboxId: MAILBOX_ID, to: [] }).success).toBe(false);
   });
