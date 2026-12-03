@@ -1,0 +1,13 @@
+packages:
+  - "apps/*"
+  - "packages/*"
+
+# pnpm 10 blocks lifecycle scripts by default. These packages need their
+# install scripts to download/link native binaries used by Next.js, Vitest,
+# Tailwind and Wrangler.
+onlyBuiltDependencies:
+  - esbuild
+  - sharp
+  - workerd
+  - "@tailwindcss/oxide"
+  - unrs-resolver

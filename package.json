@@ -1,0 +1,28 @@
+{
+  "name": "mail-platform",
+  "version": "0.1.0",
+  "private": true,
+  "packageManager": "pnpm@10.34.9",
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "scripts": {
+    "build": "pnpm --filter web build",
+    "build:worker": "pnpm --filter email-worker build",
+    "dev": "pnpm --filter web dev",
+    "typecheck": "pnpm -r --sequential typecheck",
+    "lint": "pnpm -r --sequential lint",
+    "test": "pnpm -r --sequential test",
+    "verify": "pnpm typecheck && pnpm lint && pnpm test",
+    "db:generate": "pnpm --filter @mail/database db:generate",
+    "db:migrate:local": "pnpm --filter @mail/database db:migrate:local",
+    "db:migrate:remote": "pnpm --filter @mail/database db:migrate:remote"
+  },
+  "devDependencies": {
+    "@eslint/js": "10.0.1",
+    "eslint": "10.0.1",
+    "globals": "16.4.0",
+    "typescript": "6.0.3",
+    "typescript-eslint": "8.74.0"
+  }
+}

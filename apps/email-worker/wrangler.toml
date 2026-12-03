@@ -1,0 +1,23 @@
+name = "email-worker"
+main = "src/index.ts"
+compatibility_date = "2026-12-01"
+compatibility_flags = ["nodejs_compat"]
+
+# The Worker owns D1 migrations so that both local (`wrangler d1 migrations
+# apply --local`) and remote applies run against the same schema history.
+[[d1_databases]]
+binding = "DB"
+database_name = "mail-db"
+database_id = "ba9e56e2-0633-4453-bfc5-40322d1c1daf"
+migrations_dir = "../../packages/database/migrations"
+
+[[r2_buckets]]
+binding = "MAIL_STORAGE"
+bucket_name = "mail-storage"
+
+[vars]
+# `production` or `development`; used only for log prefixes.
+ENVIRONMENT = "production"
+
+[observability]
+enabled = true
